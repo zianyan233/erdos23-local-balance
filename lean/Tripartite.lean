@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -63,7 +63,9 @@ theorem mantel23 {V : Type} [Fintype V] (w : V → ℝ) (hw : ∀ i, 0 ≤ w i)
     rw [hleft, hright] at hsum
     simpa only [E, ← Finset.mul_sum, hrow] using hsum
   have hpoint (i : V) : 0 ≤ w i * d i ^ 2 - (2/5) * (w i * d i) + (1/25) * w i := by
-    convert mul_nonneg (hw i) (sq_nonneg (d i - 1/5)) using 1; ring
+    calc
+      0 ≤ w i * (d i - 1/5) ^ 2 := mul_nonneg (hw i) (sq_nonneg _)
+      _ = w i * d i ^ 2 - (2/5) * (w i * d i) + (1/25) * w i := by ring
   have htotal := Finset.sum_nonneg (s:=Finset.univ) (fun i _ => hpoint i)
   have hv : 0 ≤ Q - (2/5) * E + (1/25) * T := by
     simpa only [Q,E,T,Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum] using htotal
@@ -545,8 +547,8 @@ lemma mask_bound :
       G.part 0 * G.part 1 + G.part 1 * G.part 2 + G.part 2 * G.part 0 := by
     simp only [G.part_prod,av_add,av_mul']; rfl
   have hs : G.part 0 * G.part 1 + G.part 1 * G.part 2 + G.part 2 * G.part 0 ≤ 1/3 := by
-    have h := congrArg (fun x : ℝ => x ^ 2) G.part_sum
-    dsimp only at h
+    have h : (G.part 0 + G.part 1 + G.part 2) ^ 2 = (1 : ℝ) ^ 2 :=
+      congrArg (fun x : ℝ => x ^ 2) G.part_sum
     linarith only [sq_nonneg (G.part 0 - G.part 1), sq_nonneg (G.part 1 - G.part 2),
       sq_nonneg (G.part 2 - G.part 0), h]
   simp only [mask,av_sub,m_out]
@@ -600,7 +602,7 @@ theorem exact_bound : ∃ χ : V → Bool, G.cost χ ≤ 1 / 25 := by
   by_cases hm : ∃ u, 3/10 ≤ G.m u
   · obtain ⟨u,hu⟩ := hm
     exact G.large u hu
-  push_neg at hm
+  push Not at hm
   have ht := G.tangent_sum fun u => (hm u).le
   have hfinal : G.avgCost ≤ 1/25 := by
     apply finish23 (G.edge/3) _ (le_of_not_ge he)

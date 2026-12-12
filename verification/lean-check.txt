@@ -1,6 +1,22 @@
-'LocalBalance23.Graph.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Toolchain verification (2026-12-12)
 
-real	0m4.128s
-user	0m10.805s
-sys	0m0.799s
+$ lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib v4.33.1 (0df444a360eaa60ab8c11dca51a86af692955474)
+
+$ lake build
+ℹ [1561/1562] Built Tripartite (3.5s)
+info: Tripartite.lean:617:0: 'LocalBalance23.Graph.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1562 jobs).
+exit=0
+
+$ lake env lean Tripartite.lean
+'LocalBalance23.Graph.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+Independent import check:
+import Tripartite
+#print axioms LocalBalance23.Graph.exact_bound
+
+'LocalBalance23.Graph.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

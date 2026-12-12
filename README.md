@@ -1,6 +1,6 @@
 # Erdős Problem #23: Locally Balanced Weighted Three-Colourings
 
-[![Lean 4](https://img.shields.io/badge/Lean%204-v4.25.0-4B5563)](lean/lean-toolchain)
+[![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1-4B5563)](lean/lean-toolchain)
 
 **Status: Lean-verified partial result. The general conjecture remains open.**
 
@@ -28,26 +28,33 @@ graphs, and does not claim a sharp constant for the subclass.
   `LocalBalance23.Graph.exact_bound` formalizes existence of the cut, including
   the graph summations, not just the numerical bound.
 - [Lean verification log](verification/lean-check.txt): exit code 0,
-  no `sorry`, only `propext`, `Classical.choice`, and `Quot.sound`.
+  only `propext`, `Classical.choice`, and `Quot.sound`.
 - [Exact finite sanity check](verification/check_tripartite24.cpp):
   24 vertices, 72 edges, exact MaxCut 56. This example is not the proof.
 
 ## Reproduce
 
+This checkout pins Lean and Mathlib to **v4.33.1**. The paper records the
+original v4.25.0 verification; the mathematical statement is unchanged.
+
 ```bash
 cd lean
-lake update
-lake exe cache get
+lake exe cache get $(awk '/^import / {print $2}' Tripartite.lean)
+lake build
 lake env lean Tripartite.lean
 ```
 
 For the independent finite check, from the repository root:
 
 ```bash
-c++ -std=c++20 -O3 verification/check_tripartite24.cpp -o /tmp/check-tripartite
-/tmp/check-tripartite
+c++ -std=c++20 -O3 verification/check_tripartite24.cpp -o check-tripartite
+./check-tripartite
 ```
 
 Mathematical exploration, proof drafting, and formalization used AI assistance.
 The theorem's scope is the statement in the Lean source; this is a research
 note, not a peer-reviewed publication or an upstream submission.
+
+## Citation and license
+
+See [CITATION.cff](CITATION.cff) and the [MIT license](LICENSE).
