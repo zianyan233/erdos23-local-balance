@@ -1,5 +1,7 @@
 # Erdős Problem #23: Locally Balanced Weighted Three-Colourings
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120749.svg)](https://doi.org/10.5281/zenodo.25120749)
+
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1-4B5563)](lean/lean-toolchain)
 
 **Status: Lean-verified partial result. The general conjecture remains open.**
