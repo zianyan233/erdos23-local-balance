@@ -1,0 +1,6 @@
+'LocalBalance23.Graph.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.128s
+user	0m10.805s
+sys	0m0.799s
+exit=0
